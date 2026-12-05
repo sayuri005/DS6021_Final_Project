@@ -31,11 +31,12 @@ You should then be able to run the Streamlit app locally.
 All intermediary work (not final submission) is in the Other folder. 
 
 ### Other Notes 
-Elements within the dashboard are not all reflected in our code notebook as some user input choices and exploratory data elements were only generated for the purpose of the dashboard. Additionally, the KNN model shown in the presentation slides is not exactly the same as the one in the dashboard:
+Elements within the dashboard are not all reflected in our code notebook as some user input choices and exploratory data elements were only generated for the purpose of the dashboard. 
 
-- **Slides:** tuned with cross-validation on the full dataset (255K+ observations). The best model was K = 1 (Euclidean distance, uniform votes).
-- **Dashboard:** KNN is slow to run on the full dataset, so the app runs on a random sample of 5,000 rows to load quickly. On this sample, cross-validation picks K = 3. We set a random seed (42) to ensure that we replicate the same representative sample each time it is run
-- **Why they differ:** on the full dataset, the CV balanced classification errors for K = 1 and K = 3 were very close (0.4557 vs. 0.4589), so which K wins depends on the rows in the data. We believe the difference is sampling noise, not a real difference in the models.
+Additionally, the KNN model shown in the presentation slides is not exactly the same as the one in the dashboard, because they were tuned on different random samples of 1,000 rows:
+* Slides: KNN is slow to run on the full dataset (255K+ observations), so the model in the slides was tuned with cross-validation on a random sample of 1,000 rows. The best model was K = [K] ([distance] distance, [voting] votes).
+* Dashboard: the app also uses a random sample of 1,000 rows so it loads quickly, but it is a different sample. We set a random seed (42) so the dashboard uses the same sample each time it is run. On the dashboard's sample, cross-validation picks K = [K].
+* Why they differ: KNN is sensitive to which rows are in the sample, so different samples can select different values of K. For reference, on the full dataset the CV balanced classification errors for K = 1 and K = 3 were very close (0.4557 vs. 0.4589), and a 5,000-row sample picked K = 3. We believe these differences are sampling noise, not real differences between the models. The metrics in the dashboard may differ slightly from the slides, which are our final reported results.
 
 The results in the slides (full dataset) are our final reported results. The metrics in the dashboard may differ slightly from the slides because of the sample.
 
