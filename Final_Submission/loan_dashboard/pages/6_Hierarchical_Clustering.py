@@ -43,8 +43,10 @@ with st.sidebar:
                                 "Distance between the two farthest points",
                                 "Average distance between all pairs",
                                 "Distance between the two closest points"])
-    n_rows = st.select_slider("Sample size (borrowers)", options=[500, 1000, 2000, 3000, 5000],
-                              value=2000,
+    size_options = sorted({n for n in [500, 1000, 2000, 3000, 5000] if n < len(df)}
+                    | {min(5000, len(df))})
+    n_rows = st.select_slider("Sample size (borrowers)", options=size_options,
+                              value=min(2000, len(df)),
                               help="Hierarchical clustering compares every pair of borrowers, "
                                    "so memory and time grow with the square of the sample.")
     n_leaves = st.slider("Branches shown in dendrogram", 10, 60, 30, 5,
