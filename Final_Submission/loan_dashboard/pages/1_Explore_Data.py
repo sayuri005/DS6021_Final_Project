@@ -9,6 +9,7 @@ from utils import (page_setup, load_sample, numeric_columns,
 
 page_setup("Explore Data", "🔎", "Get to know the borrowers before modeling.")
 
+# df = load_data()
 df = load_sample()
 num_cols = numeric_columns(df)
 cat_cols = categorical_columns(df)

@@ -20,7 +20,13 @@ The pdf named "AI Disclosure" is the document describing how generative AI was u
 
 The app was done using Streamlit. 
 Link to access the app: https://ds6021finalproject-ejryybgapp8cfdljvqutnjb.streamlit.app/   
-For the dashboard using Streamlit app, only 1000 data entries were used to avoid crashing the app. 
+For the dashboard using Streamlit app, only 1000 data entries were used to avoid crashing the app.  
+If a user wants all the entries for the dashboard, you must download the project code and create an account on Streamlit. Then run Streamlit locally on your device. Follow these steps to run a dashboard with all entries: 
+- Uncomment the 'from' statement in all the pages (Explore_Data.py - 6_Hierarchical_Clustering.py) that contains the load_data argument.  
+- Comment out the second 'from' statement in all the pages (Explore_Data.py - 6_Hierarchical_Clustering.py) that contains the load_sample.
+- Uncomment the 'df = '  assignment variable that uses load_data.
+- Comment out the 'df = ' that uses load_sample.
+You should then be able to run the Streamlit app locally. 
 
 All intermediary work (not final submission) is in the Other folder. 
 
