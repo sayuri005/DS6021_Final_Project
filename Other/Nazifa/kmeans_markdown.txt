@@ -1,0 +1,352 @@
+# %% [markdown]
+# # K-Means Clustering
+# 
+# Goal:
+# Identify meaningful borrower archetypes in the loan dataset.
+# 
+# Questions:
+# - Are there distinct groups of borrowers?
+# - Which borrower groups have higher default rates?
+# - Do clusters reveal patterns not captured by supervised models?
+# 
+# ### Code Inspiration
+# This workflow adapts the K-means clustering methodology from DS 6021 Lab 10 while applying it to borrower segmentation rather than NBA player archetypes.
+
+# %% [markdown]
+# All the imports:
+
+# %%
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import matplotlib.pyplot as plt
+
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score, silhouette_samples
+from sklearn.decomposition import PCA
+
+# %% [markdown]
+# # Load and Inspect the Dataset
+# 
+# We begin by loading the cleaned loan default dataset. Unlike the supervised models used elsewhere in this project, K-means clustering does not use the Default outcome when assigning groups.
+# 
+# Instead, the algorithm identifies naturally occurring borrower segments based on their financial and loan characteristics.
+
+# %%
+loan_df_clean = pd.read_csv("Loan_default_cleaned.csv")
+
+loan_df_clean.head()
+
+# %%
+loan_df_clean.shape
+
+# %% [markdown]
+# # Create a Working Sample
+# 
+# The full dataset contains over 250,000 borrowers. To improve computational efficiency during clustering, a random sample of 10,000 borrowers is used while preserving the overall data structure.
+
+# %%
+loan_sample = loan_df_clean.sample(
+    n=10000,
+    random_state=6021
+).copy()
+
+# %% [markdown]
+# # Select Clustering Variables
+# 
+# The following variables are used to characterize borrower financial profiles:
+# 
+# - Age
+# - Income
+# - Loan Amount
+# - Credit Score
+# - Months Employed
+# - Interest Rate
+# - Debt-to-Income Ratio
+# - Loan-to-Income Ratio
+# 
+# The target variable (Default) is intentionally excluded because clustering is an unsupervised learning method.
+
+# %%
+cluster_vars = [
+    'Age',
+    'Income',
+    'LoanAmount',
+    'CreditScore',
+    'MonthsEmployed',
+    'InterestRate',
+    'DebtToIncomeRatio',
+    'LoanToIncomeRatio'
+]
+
+# %%
+X_raw = loan_sample[cluster_vars]
+X_raw.head()
+
+# %% [markdown]
+# # Standardize Features
+# 
+# These variables exist on very different scales. For example, Income is measured in tens of thousands of dollars while Debt-to-Income Ratio ranges between 0 and 1.
+# - Following the approach used in DS 6021 Lab 10, all clustering variables are standardized before K-means is performed so that no single variable dominates the distance calculations.
+
+# %%
+# Standardize variables before clustering
+
+scaler = StandardScaler()
+
+X_z = scaler.fit_transform(X_raw)
+
+print(X_z.shape)
+
+# %%
+summary = (
+    X_raw
+    .agg(['mean', 'std', 'min', 'max'])
+    .T
+    .round(2)
+)
+
+display(summary)
+
+# %% [markdown]
+# ## Variable Summary Interpretation
+# 
+# The summary table shows substantial variation across the clustering variables. Income and Loan Amount have much larger scales than ratio-based variables, reinforcing the need for standardization before Euclidean distances are calculated.
+
+# %% [markdown]
+# # Determine the Number of Clusters
+# 
+# Following the methodology from Lab 10, values of K from 2 to 8 are evaluated.
+# 
+# Two metrics are used:
+# 
+# - WCSS (Within-Cluster Sum of Squares)
+# - Mean Silhouette Score
+# 
+# WCSS measures cluster compactness, while silhouette evaluates cluster separation.
+
+# %%
+results = []
+
+for k in range(2, 9):
+
+    model = KMeans(
+        n_clusters=k,
+        random_state=6021,
+        n_init=20
+    )
+
+    model.fit(X_z)
+
+    results.append({
+        "K": k,
+        "WCSS": model.inertia_,
+        "Silhouette": silhouette_score(
+            X_z,
+            model.labels_,
+            sample_size=5000,
+            random_state=6021
+        )
+    })
+
+k_scores = pd.DataFrame(results)
+
+display(k_scores.round(3))
+
+# %% [markdown]
+# ## Selecting K
+# 
+# The highest silhouette score occurs at K = 2 (0.154). However, silhouette values are relatively low across all choices of K, suggesting that borrower groups overlap considerably.
+#  
+# For business interpretation purposes, K = 4 is selected because it provides richer borrower segmentation while still maintaining reasonable clustering performance.
+
+# %% [markdown]
+# # Fit Final K-Means Model
+# 
+# A 4-cluster K-means model is fit to the standardized borrower data.
+#  
+# Each borrower is assigned to the cluster whose centroid is closest according to Euclidean distance.
+
+# %%
+kmeans4 = KMeans(
+    n_clusters=4,
+    random_state=6021,
+    n_init=20
+)
+
+loan_sample["Cluster"] = kmeans4.fit_predict(X_z)
+
+# %% [markdown]
+# # Cluster Sizes
+# 
+# The table below shows how many borrowers belong to each cluster.
+
+# %%
+cluster_sizes = (
+    loan_sample["Cluster"]
+    .value_counts()
+    .sort_index()
+    .rename("Borrowers")
+)
+
+display(cluster_sizes)
+
+# %% [markdown]
+# ### Interpretation
+# 
+# The clusters are relatively balanced in size, ranging from approximately 1,800 to 2,800 borrowers. This suggests that K-means identified several meaningful borrower segments rather than extremely small niche groups.
+
+# %% [markdown]
+# # Cluster Profiles
+# 
+# To understand the borrower groups, average values are calculated for each variable within each cluster.
+#  
+# These profiles provide insight into the financial characteristics of each borrower segment.
+
+# %%
+cluster_profiles = (
+    loan_sample
+    .groupby("Cluster")[cluster_vars]
+    .mean()
+    .round(2)
+)
+
+display(cluster_profiles)
+
+# %% [markdown]
+# ## Borrower Archetypes
+#  
+# ### Cluster 0: High-Risk Overleveraged Borrowers
+# - Lowest average income ($35,451)
+# - Very large loan balances ($181,815)
+# - Highest loan-to-income ratio (5.76)
+#  
+# ### Cluster 1: Stable Low-Risk Borrowers
+# - Moderate income ($81,784)
+# - Smaller loan balances ($74,225)
+# - Low loan-to-income ratio (1.11)
+#  
+# ### Cluster 2: Conservative Borrowers
+# - Strong income levels
+# - Lowest debt burden measures
+# - Low loan-to-income ratio (1.05)
+#  
+# ### Cluster 3: Affluent High-Balance Borrowers
+# - Highest income levels ($108,005)
+# - Largest average loan amounts ($196,705)
+# - Moderate leverage relative to income
+
+# %% [markdown]
+# # Compare Default Rates Across Clusters
+# 
+# Although Default was not used to create the clusters, we can evaluate whether the identified borrower segments differ in risk.
+
+# %%
+default_rates = (
+    loan_sample
+    .groupby("Cluster")["Default"]
+    .mean()
+    .round(4)
+)
+
+display(default_rates)
+
+# %% [markdown]
+# ## Default Rate Interpretation
+#  
+# The borrower segments show meaningful differences in risk:
+#  
+# - Cluster 0: 19.5%
+# - Cluster 1: 8.8%
+# - Cluster 2: 10.0%
+# - Cluster 3: 10.5%
+#  
+# Cluster 0 defaults at nearly twice the rate of Cluster 1. This suggests that borrower leverage may be a stronger indicator of risk than credit score alone.
+
+# %% [markdown]
+# # PCA Visualization of Borrower Segments
+# 
+# K-means operates in an eight-dimensional feature space that cannot be visualized directly.
+#  
+# Principal Component Analysis (PCA) is used to project borrowers into two dimensions while preserving as much variation as possible.
+
+# %%
+pca = PCA(n_components=2)
+
+X_pca = pca.fit_transform(X_z)
+
+plot_df = pd.DataFrame({
+    "PC1": X_pca[:,0],
+    "PC2": X_pca[:,1],
+    "Cluster": loan_sample["Cluster"].astype(str)
+})
+
+fig = px.scatter(
+    plot_df,
+    x="PC1",
+    y="PC2",
+    color="Cluster",
+    title="Borrower Segments (PCA Projection)"
+)
+
+fig.show()
+
+# %% [markdown]
+# ### PCA Interpretation
+# 
+# The borrower clusters display some separation, although considerable overlap remains. This observation is consistent with the relatively low silhouette scores obtained earlier.
+#  
+# The PCA visualization suggests that meaningful borrower segments exist, but the boundaries between groups are not perfectly distinct.
+
+# %%
+loan_sample.groupby("Cluster")[
+    ["CreditScore",
+     "Income",
+     "LoanAmount",
+     "LoanToIncomeRatio",
+     "Default"]
+].mean().round(2)
+
+# %% [markdown]
+# # Visualizing Cluster Risk
+# The chart below compares default rates across borrower segments discovered by K-means clustering.
+
+# %%
+default_df = default_rates.reset_index()
+
+fig = px.bar(
+    default_df,
+    x="Cluster",
+    y="Default",
+    color="Cluster",
+    title="Default Rate by Borrower Cluster",
+    labels={"Default": "Default Rate"}
+)
+
+fig.show()
+
+# %% [markdown]
+# # Key Findings
+# 
+# - K-means clustering identified four borrower segments with distinct financial profiles and noticeably different default rates.
+# - The highest-risk segment consisted of borrowers with the lowest incomes and the highest loan-to-income ratios, producing a default rate of approximately 19.5%.
+# - In contrast, borrowers with lower leverage and more manageable debt burdens experienced default rates below 10%.
+# - These results suggest that debt burden measures, particularly Loan-to-Income Ratio, may be more informative for understanding borrower risk than credit score alone.
+
+# %% [markdown]
+# # References
+#  
+# Code structure and clustering workflow adapted from:
+#  
+# - DS 6021 Lab 10: Discovering Player Archetypes with K-Means and Hierarchical Clustering
+# - Scikit-Learn Documentation:
+# - KMeans
+# - StandardScaler
+# - PCA
+# - silhouette_score
+#  
+# 
+# All borrower interpretations and conclusions were generated using the loan default dataset used for this project.
+
+
