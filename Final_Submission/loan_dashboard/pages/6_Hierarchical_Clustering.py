@@ -7,12 +7,13 @@ from scipy.cluster.hierarchy import dendrogram, fcluster, linkage, set_link_colo
 from sklearn.metrics import silhouette_score
 from sklearn.preprocessing import StandardScaler
 
-from utils import page_setup, load_data, COLORS, BG, REF_LINE, DIV_SCALE
+# from utils import page_setup, load_data, COLORS, BG, REF_LINE, DIV_SCALE
+from utils import page_setup, load_sample, COLORS, BG, REF_LINE, DIV_SCALE
 
 page_setup("Hierarchical Clustering", "🌳",
            "Agglomerative clustering with Euclidean distance, without using Default.")
 
-df = load_data()
+df = load_sample()
 
 # Variables used to build the clusters (Default is NOT included)
 cluster_vars = [

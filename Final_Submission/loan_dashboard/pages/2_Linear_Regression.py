@@ -14,14 +14,16 @@ from sklearn.model_selection import KFold, cross_val_score, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, PolynomialFeatures, StandardScaler
 
-from utils import page_setup, load_data, numeric_columns, categorical_columns, COLORS, REF_LINE
+# from utils import page_setup, load_data, numeric_columns, categorical_columns, COLORS, REF_LINE
+from utils import page_setup, load_sample, numeric_columns, categorical_columns, COLORS, REF_LINE
 
 warnings.filterwarnings("ignore")  # hide Lasso convergence warnings for tiny lambdas
 
 page_setup("Linear Regression", "📈",
            "Compare linear, polynomial and Lasso models on a train/test split.")
 
-df = load_data()
+# df = load_data()
+df = load_sample()
 num_cols = numeric_columns(df)
 cat_cols = categorical_columns(df)
 MODELS = ["Linear", "Polynomial", "Lasso (Linear)", "Lasso (Polynomial)"]

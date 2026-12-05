@@ -13,14 +13,16 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from utils import page_setup, load_data, numeric_columns, categorical_columns, COLORS, BG, REF_LINE, SEQ_SCALE
+# from utils import page_setup, load_data, numeric_columns, categorical_columns, COLORS, BG, REF_LINE, SEQ_SCALE
+from utils import page_setup, load_sample, numeric_columns, categorical_columns, COLORS, BG, REF_LINE, SEQ_SCALE
 
 warnings.filterwarnings("ignore")
 
 page_setup("Logistic Regression", "🎯",
            "Predict Default (1) vs No Default (0) and tune the classification threshold.")
 
-df = load_data()
+# df = load_data()
+df = load_sample()
 num_cols = numeric_columns(df)
 cat_cols = categorical_columns(df)
 

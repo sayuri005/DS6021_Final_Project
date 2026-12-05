@@ -2,12 +2,14 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from utils import (page_setup, load_data, numeric_columns,
+# from utils import (page_setup, load_data, numeric_columns,
+#                    categorical_columns, COLORS, BG, REF_LINE, DIV_SCALE)
+from utils import (page_setup, load_sample, numeric_columns,
                    categorical_columns, COLORS, BG, REF_LINE, DIV_SCALE)
 
 page_setup("Explore Data", "🔎", "Get to know the borrowers before modeling.")
 
-df = load_data()
+df = load_sample()
 num_cols = numeric_columns(df)
 cat_cols = categorical_columns(df)
 

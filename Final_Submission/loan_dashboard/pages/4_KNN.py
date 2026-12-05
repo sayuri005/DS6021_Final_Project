@@ -11,12 +11,14 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from utils import page_setup, load_data, numeric_columns, categorical_columns, COLORS, BG, SEQ_SCALE
+# from utils import page_setup, load_data, numeric_columns, categorical_columns, COLORS, BG, SEQ_SCALE
+from utils import page_setup, load_sample, numeric_columns, categorical_columns, COLORS, BG, SEQ_SCALE
 
 page_setup("KNN", "📍",
            "K-nearest neighbors: tune K, distance metric and voting rule with cross-validation.")
 
-df = load_data()
+# df = load_data()
+df = load_sample()
 num_cols = numeric_columns(df)
 cat_cols = categorical_columns(df)
 K_OPTIONS = list(range(1, 41, 2))  # 1, 3, 5, ..., 39

@@ -9,12 +9,14 @@ from sklearn.decomposition import PCA
 from sklearn.metrics import silhouette_samples, silhouette_score
 from sklearn.preprocessing import StandardScaler
 
-from utils import page_setup, load_data, COLORS, BG, REF_LINE, DIV_SCALE
+# from utils import page_setup, load_data, COLORS, BG, REF_LINE, DIV_SCALE
+from utils import page_setup, load_sample, COLORS, BG, REF_LINE, DIV_SCALE
 
 page_setup("K-Means Clustering", "🧩",
            "Group borrowers by their financial profile, without using Default.")
 
-df = load_data()
+# df = load_data()
+df = load_sample()
 
 # Variables used to build the clusters (Default is NOT included)
 cluster_vars = [

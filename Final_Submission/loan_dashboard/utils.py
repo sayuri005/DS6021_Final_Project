@@ -6,6 +6,9 @@ import plotly.graph_objects as go
 import plotly.io as pio
 import streamlit as st
 
+from sklearn.model_selection import train_test_split
+
+
 # Build the path from this file's location, so it works no matter which folder
 # `streamlit run` is started from (Streamlit Cloud runs from the repo root)
 DATA_PATH = Path(__file__).parent / "data" / "Loan_default.csv"
@@ -50,6 +53,23 @@ def categorical_columns(df):
     """Text columns, excluding the ID and our helper label."""
     return [c for c in df.select_dtypes(exclude="number").columns
             if c not in ("LoanID", "Outcome")]
+
+# load only sample data for purposes of dashboard
+@st.cache_data
+def load_sample(n_rows=5000):
+    df = load_data()
+
+    if n_rows >= len(df):
+        return df
+
+    sample, _ = train_test_split(
+        df,
+        train_size=n_rows,
+        stratify=df["Default"],
+        random_state=42
+    )
+
+    return sample
 
 
 # ------------------------------------------------------------------ styling
