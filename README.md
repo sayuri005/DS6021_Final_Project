@@ -21,6 +21,14 @@ The pdf named "AI Disclosure" is the document describing how generative AI was u
 The app was done using Streamlit. 
 Link to access the app: https://ds6021finalproject-ejryybgapp8cfdljvqutnjb.streamlit.app/
 
+Note: The KNN model shown in the presentation slides is not exactly the same as the one in the dashboard:
+
+- **Slides:** tuned with cross-validation on the full dataset (255K+ observations). The best model was K = 1 (Euclidean distance, uniform votes).
+- **Dashboard:** KNN is slow to run on the full dataset, so the app runs on a random sample of 5,000 rows to load quickly. On this sample, cross-validation picks K = 3. We set a random seed (42) to ensure that we replicate the same representative sample each time it is run
+- **Why they differ:** on the full dataset, the CV balanced classification errors for K = 1 and K = 3 were very close (0.4557 vs. 0.4589), so which K wins depends on the rows in the data. We believe the difference is sampling noise, not a real difference in the models.
+
+The results in the slides (full dataset) are our final reported results. The metrics in the dashboard may differ slightly from the slides because of the sample.
+
 All intermediary work (not final submission) is in the Other folder. 
 
 ### Contributors
