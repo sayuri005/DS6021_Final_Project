@@ -56,7 +56,7 @@ def categorical_columns(df):
 
 # load only sample data for purposes of dashboard
 @st.cache_data
-def load_sample(n_rows=5000):
+def load_sample(n_rows=2000):
     df = load_data()
 
     if n_rows >= len(df):
