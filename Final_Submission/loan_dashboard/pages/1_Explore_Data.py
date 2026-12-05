@@ -7,7 +7,7 @@ import streamlit as st
 from utils import (page_setup, load_sample, numeric_columns,
                    categorical_columns, COLORS, BG, REF_LINE, DIV_SCALE)
 
-page_setup("Explore Data", "🔎", "Get to know the borrowers before modeling.")
+page_setup("Explore Data", " ", "Get to know the borrowers before modeling.")
 
 # df = load_data()
 df = load_sample()

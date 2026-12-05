@@ -18,7 +18,7 @@ from utils import page_setup, load_sample, numeric_columns, categorical_columns,
 
 warnings.filterwarnings("ignore")
 
-page_setup("Logistic Regression", "🎯",
+page_setup("Logistic Regression", " ",
            "Predict Default (1) vs No Default (0) and tune the classification threshold.")
 
 # df = load_data()
@@ -44,7 +44,8 @@ with st.sidebar:
     st.divider()
     test_size = st.slider("Test set size", 0.1, 0.4, 0.2, 0.05)
     n_rows = st.select_slider("Rows used (random sample)",
-                              options=[10000, 50000, 100000, len(df)], value=50000)
+                              options=[250, 500, 750, len(df)], value=1000,
+                              help="Smaller samples train much faster, especially for Lasso + polynomial.")
 
 if not num_feats and not cat_feats:
     st.warning("Pick at least one feature in the sidebar.")

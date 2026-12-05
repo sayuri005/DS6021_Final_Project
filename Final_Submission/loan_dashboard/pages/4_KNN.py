@@ -14,7 +14,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 # from utils import page_setup, load_data, numeric_columns, categorical_columns, COLORS, BG, SEQ_SCALE
 from utils import page_setup, load_sample, numeric_columns, categorical_columns, COLORS, BG, SEQ_SCALE
 
-page_setup("KNN", "📍",
+page_setup("KNN", " ",
            "K-nearest neighbors: tune K, distance metric and voting rule with cross-validation.")
 
 # df = load_data()
@@ -38,10 +38,9 @@ with st.sidebar.form("knn_settings"):
 
     st.divider()
     test_size = st.slider("Test set size", 0.1, 0.4, 0.2, 0.05)
-    n_rows = st.select_slider("Rows used (random sample)", options=[2000, 5000, 10000],
-                              value=5000,
-                              help="KNN compares every point to every other point, so it gets "
-                                   "slow quickly. ~30 s for 5,000 rows with the full grid.")
+    n_rows = st.select_slider("Rows used (random sample)",
+                                  options=[250, 500, 750, len(df)], value=1000,
+                                  help="Smaller samples train much faster, especially for Lasso + polynomial.")
     st.form_submit_button("Run grid search", type="primary", width="stretch")
 
 if not (num_feats or cat_feats) or not metrics or not weights:

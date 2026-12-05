@@ -5,7 +5,7 @@ import streamlit as st
 from utils import page_setup, load_data
 
 
-page_setup("Loan Default Dashboard", "🏦",
+page_setup("Loan Default Dashboard", " ",
            "Explore borrower data and compare predictive models.")
 
 df = load_data()

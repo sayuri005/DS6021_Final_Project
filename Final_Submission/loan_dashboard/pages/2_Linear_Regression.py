@@ -19,7 +19,7 @@ from utils import page_setup, load_sample, numeric_columns, categorical_columns,
 
 warnings.filterwarnings("ignore")  # hide Lasso convergence warnings for tiny lambdas
 
-page_setup("Linear Regression", "📈",
+page_setup("Linear Regression", " ",
            "Compare linear, polynomial and Lasso models on a train/test split.")
 
 # df = load_data()
@@ -59,7 +59,7 @@ with st.sidebar:
     seed = int(st.number_input("Split seed (random_state)", value=6021, step=1,
                                help="Used for the row sample and the train/test split."))
     n_rows = st.select_slider("Rows used (random sample)",
-                              options=[5000, 10000, 20000, 50000, len(df)], value=20000,
+                              options=[250, 500, 750, len(df)], value=1000,
                               help="Smaller samples train much faster, especially for Lasso + polynomial.")
     cv_folds = st.slider("Cross-validation folds", 3, 10, 5)
     cv_seed = int(st.number_input("CV fold seed (KFold random_state)", value=123, step=1))

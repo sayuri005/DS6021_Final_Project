@@ -12,7 +12,7 @@ from sklearn.preprocessing import StandardScaler
 # from utils import page_setup, load_data, COLORS, BG, REF_LINE, DIV_SCALE
 from utils import page_setup, load_sample, COLORS, BG, REF_LINE, DIV_SCALE
 
-page_setup("K-Means Clustering", "🧩",
+page_setup("K-Means Clustering", " ",
            "Group borrowers by their financial profile, without using Default.")
 
 # df = load_data()
@@ -44,7 +44,7 @@ with st.sidebar:
     st.header("Clustering settings")
     k = st.slider("Number of clusters (K)", 2, 8, 4)
     n_rows = st.select_slider("Rows used (random sample)",
-                              options=[10000, 25000, 50000, 100000, len(df)], value=50000)
+                                      options=[250, 500, 750, len(df)], value=1000)
     st.caption("Silhouette scores are estimated on a random 10,000-row subsample "
                "(computing them on every row is very slow).")
 
