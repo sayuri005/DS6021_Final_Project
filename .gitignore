@@ -2,4 +2,5 @@
 /somaya_improved.ipynb
 *.csv
 !Final_Submission/loan_dashboard/data/Loan_default.csv
-/Sayuri/ai_use.ipynb
+!Final_Submission/Loan_default.csv
+!Final_Submission/Loan_default_cleaned.csv

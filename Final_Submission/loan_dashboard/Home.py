@@ -21,4 +21,5 @@ st.markdown("""
 3. **Logistic Regression**
 4. **KNN**
 5. **K-Means Clustering**
+6. **Hierarchical Clustering**
 """)
