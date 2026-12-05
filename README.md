@@ -21,6 +21,8 @@ The pdf named "AI Disclosure" is the document describing how generative AI was u
 The app was done using Streamlit. 
 Link to access the app: https://ds6021finalproject-ejryybgapp8cfdljvqutnjb.streamlit.app/
 
+All intermediary work (not final submission) is in the Other folder. 
+
 ### Contributors
 Somaya Ahmadi  
 Corrine Bresky  
