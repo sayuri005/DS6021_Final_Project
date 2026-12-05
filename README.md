@@ -19,7 +19,8 @@ The pdf named "DS6021_FinalProject" is presentation slide.
 The pdf named "AI Disclosure" is the document describing how generative AI was used for this project. Additionally, the class colab (including the labs) code was used to create the contents within the project notebook. 
 
 The app was done using Streamlit. 
-Link to access the app: https://ds6021finalproject-ejryybgapp8cfdljvqutnjb.streamlit.app/
+Link to access the app: https://ds6021finalproject-ejryybgapp8cfdljvqutnjb.streamlit.app/   
+For the dashboard using Streamlit app, only 1000 data entries were used to avoid crashing the app. 
 
 All intermediary work (not final submission) is in the Other folder. 
 
