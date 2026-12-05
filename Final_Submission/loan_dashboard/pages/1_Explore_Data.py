@@ -22,7 +22,6 @@ tabs = st.tabs([
     "Categorical Variables",
     "Binned Default Rates",
     "Correlation Heatmap",
-    "Scatterplot",
 ])
 
 # ---------------------------------------------------------------- 1
@@ -165,18 +164,3 @@ with tabs[6]:
     fig.update_layout(height=650, xaxis_showgrid=False, yaxis_showgrid=False)
     st.plotly_chart(fig, width="stretch", theme=None)
 
-# ---------------------------------------------------------------- 8
-with tabs[7]:
-    st.subheader("Relationship Between Two Variables")
-    c1, c2, c3 = st.columns(3)
-    x = c1.selectbox("X variable", num_cols, index=0, key="sx")
-    y = c2.selectbox("Y variable", num_cols, index=1, key="sy")
-    n = c3.slider("Sample size (points)", 500, 20000, 5000, step=500)
-    st.caption("A random sample is plotted because 255k points would be slow to draw.")
-
-    sample = df.sample(n=n, random_state=42)
-    fig = px.scatter(sample, x=x, y=y, color="Outcome",
-                     color_discrete_map=COLORS, opacity=0.55)
-    fig.update_traces(marker=dict(size=6, line=dict(width=0)))
-    fig.update_layout(height=550)
-    st.plotly_chart(fig, width="stretch", theme=None)
