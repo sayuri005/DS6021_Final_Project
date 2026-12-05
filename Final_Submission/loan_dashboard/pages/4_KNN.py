@@ -151,6 +151,13 @@ st.info("**Standardized:** numeric features are scaled to mean 0, SD 1 with `Sta
         "become 0/1 dummy columns (one column per level; Yes/No variables get a single column "
         "so they don't count double in the distance).")
 
+st.info(f"**About the sample:** to keep the page fast, this dashboard fits the models on a random "
+        f"sample of {n_rows:,} of the {len(df):,} loans (change it with *Rows used* in the "
+        f"sidebar), not the full dataset. The sample uses a fixed random seed (42), so you get the "
+        f"same sample on every run. Because KNN is a small-sample estimate, the best K can differ "
+        f"from our full-data notebook (K = 1 there), but the CV errors for nearby values of K are "
+        f"very close, so the difference is mostly noise.")
+
 st.success(f"**Best model (lowest CV balanced error):** K = {best_k}, {best_metric} distance, "
            f"{best_weight} voting. CV balanced error = {best_row['cv_balanced_error']:.3f}")
 
