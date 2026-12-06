@@ -20,7 +20,9 @@ The pdf named "DS6021_FinalProject_AIUsage.pdf" is the document describing how g
 
 The app was done using Streamlit. 
 Link to access the app: https://ds6021finalproject-ejryybgapp8cfdljvqutnjb.streamlit.app/   
-For the dashboard using Streamlit app, only 1000 data entries were used to avoid crashing the app. Using entire dataset and larger samples were attempted.
+For the dashboard using Streamlit app, only 1000 data entries were used to avoid crashing the app. Using entire dataset and larger samples were attempted.   
+<b>Disclaimer</b>   
+If you click on the link to access the app, the public app may not work. While testing the app, in the rare case that too many users at the same time accessed the page, a server or memory issue would occur despite creating the dashboard with a smaller sample. If this happens, please follow the instructions below to run the dashboard locally with the original code (using df=load_sampe()) or with the all the  entries (df=load_data()).
 
 **Written by Claude: 
 To run the dashboard on all 255,347 loans, run it locally:
