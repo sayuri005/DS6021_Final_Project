@@ -59,7 +59,7 @@ with st.sidebar:
     seed = int(st.number_input("Split seed (random_state)", value=6021, step=1,
                                help="Used for the row sample and the train/test split."))
     n_rows = st.select_slider("Rows used (random sample)",
-                              options=[250, 500, 750, len(df)], value=1000,
+                              options=sorted({250, 500, 750, 1000, len(df)}), value=len(df),
                               help="Smaller samples train much faster, especially for Lasso + polynomial.")
     cv_folds = st.slider("Cross-validation folds", 3, 10, 5)
     cv_seed = int(st.number_input("CV fold seed (KFold random_state)", value=123, step=1))

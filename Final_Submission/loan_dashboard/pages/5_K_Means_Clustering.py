@@ -44,7 +44,7 @@ with st.sidebar:
     st.header("Clustering settings")
     k = st.slider("Number of clusters (K)", 2, 8, 4)
     n_rows = st.select_slider("Rows used (random sample)",
-                                      options=[250, 500, 750, len(df)], value=1000)
+                                    options=sorted({250, 500, 750, 1000, len(df)}), value=len(df))
     st.caption("Silhouette scores are estimated on a random 10,000-row subsample "
                "(computing them on every row is very slow).")
 

@@ -44,7 +44,7 @@ with st.sidebar:
     st.divider()
     test_size = st.slider("Test set size", 0.1, 0.4, 0.2, 0.05)
     n_rows = st.select_slider("Rows used (random sample)",
-                              options=[250, 500, 750, len(df)], value=1000,
+                              options=sorted({250, 500, 750, 1000, len(df)}), value=len(df),
                               help="Smaller samples train much faster, especially for Lasso + polynomial.")
 
 if not num_feats and not cat_feats:
